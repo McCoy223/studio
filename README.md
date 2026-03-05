@@ -3,12 +3,18 @@
 A professional academic management system designed for high-fidelity report card generation and PDF export.
 
 ## Resolving Git Push/Pull Errors
-If you see the error "Can't push refs to remote. Try running 'Pull' first":
 
-1. Open the terminal.
-2. Run `git pull origin main`.
-3. If prompted to resolve conflicts, do so in the editor.
-4. Run `git push origin main`.
+If you see the error **"There is no tracking information for the current branch"** or **"Can't push refs to remote"**, run these commands in your terminal:
+
+1. **Link your branch to GitHub:**
+   `git branch --set-upstream-to=origin/main main`
+   *(If your main branch is named 'master', use 'master' instead of 'main')*
+
+2. **Pull latest changes:**
+   `git pull --rebase origin main`
+
+3. **Push your changes:**
+   `git push origin main`
 
 ## Key Features
 - **Logo Upload:** Upload your school logo directly in the form.
