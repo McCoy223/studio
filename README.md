@@ -4,21 +4,24 @@ A professional academic management system designed for high-fidelity report card
 
 ## Resolving Git Push Errors
 
-If you see the error **"fatal: the requested upstream branch 'origin/main' does not exist"**, follow these steps:
+### 1. Fixing "Email Privacy" Error (GH007)
+If your push was rejected with **"push declined due to email privacy restrictions"**, follow these steps:
 
-1. **Push and Set Upstream:**
-   Run this command to upload your code and link it to GitHub for the first time:
-   `git push -u origin main`
+**Option A: Change GitHub Settings (Recommended)**
+1. Go to your GitHub [Email Settings](https://github.com/settings/emails).
+2. Uncheck the box that says **"Block command line pushes that expose my email"**.
+3. Try pushing again: `git push origin main`.
 
-   *(If your main branch is named 'master', use `git push -u origin master` instead)*
-
-2. **If that fails, check your remote connection:**
-   `git remote -v`
-   *(Ensure 'origin' points to your GitHub URL)*
-
-3. **Force sync if necessary:**
-   `git pull --rebase origin main`
+**Option B: Use your GitHub-provided "noreply" email**
+1. Get your noreply email from the GitHub [Email Settings](https://github.com/settings/emails) page (it looks like `ID+username@users.noreply.github.com`).
+2. Run these commands in your terminal:
+   `git config user.email "YOUR_NOREPLY_EMAIL_HERE"`
+   `git commit --amend --reset-author`
    `git push origin main`
+
+### 2. Fixing "Upstream Branch" Error
+If you see **"fatal: the requested upstream branch 'origin/main' does not exist"**:
+- Run: `git push -u origin main`
 
 ## Key Features
 - **Logo Upload:** Upload your school logo directly in the form.
