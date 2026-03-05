@@ -39,7 +39,7 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 5mm !important; /* Reduced margins for maximum content space */
+    margin: 5mm !important; /* Professional margins for the PDF */
   }
 
   body {
