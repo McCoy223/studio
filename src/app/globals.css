@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -40,7 +39,7 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 0;
+    margin: 15mm; /* Professional print margins */
   }
 
   body {
@@ -51,13 +50,7 @@
     print-color-adjust: exact !important;
   }
 
-  /* Hide UI elements during print */
-  .print-hidden, 
-  button, 
-  header, 
-  footer, 
-  .no-print,
-  [role="button"] {
+  .print-hidden {
     display: none !important;
   }
 
@@ -67,22 +60,19 @@
     max-width: none !important;
   }
 
-  /* Strict A4 Container Styling */
   .report-page {
-    width: 210mm !important;
-    height: 297mm !important;
-    margin: 0 auto !important;
-    padding: 12mm !important; /* Standard safe printing margins */
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
     box-shadow: none !important;
     border: none !important;
     page-break-after: always;
-    display: flex !important;
-    flex-direction: column !important;
+    display: block !important;
     background: white !important;
-    position: relative !important;
   }
 
-  /* Force colors and background images to show in PDF */
+  /* Force background images to show in PDF */
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
