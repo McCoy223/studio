@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Firebase App Hosting handles the build process automatically.
 };
 
 export default nextConfig;
