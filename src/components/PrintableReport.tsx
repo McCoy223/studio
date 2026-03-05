@@ -1,7 +1,9 @@
+
 "use client";
 
 import React from "react";
 import { CalculatedSubject, ReportMetadata } from "@/lib/grading";
+import Image from "next/image";
 
 interface PrintableReportProps {
   studentName: string;
@@ -11,54 +13,65 @@ interface PrintableReportProps {
 
 export default function PrintableReport({ studentName, results, metadata }: PrintableReportProps) {
   const grandTotal = results.reduce((acc, curr) => acc + curr.finalScore, 0);
+  const average = results.length > 0 ? grandTotal / results.length : 0;
 
   return (
-    <div className="report-page bg-white text-[#1a365d] font-serif mx-auto shadow-2xl border border-gray-100 print:shadow-none print:border-none">
+    <div className="report-page bg-white text-[#0022a1] font-serif mx-auto shadow-2xl border border-gray-100 print:shadow-none print:border-none relative">
       {/* Header Section */}
-      <div className="text-center relative mb-8">
-        <div className="flex justify-center items-center gap-8 mb-4">
-          {/* Official Logo Placeholder */}
-          <div className="w-24 h-24 rounded-full border-[3px] border-[#d32f2f] flex items-center justify-center p-2 bg-white">
-            <svg viewBox="0 0 24 24" className="w-16 h-16 text-[#1a365d]" fill="currentColor">
-              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM3.89 9.5l8.11 4.42 8.11-4.42-8.11-4.42L3.89 9.5z" />
-            </svg>
+      <div className="text-center relative mb-6 px-4">
+        <div className="flex justify-between items-center gap-4 mb-4">
+          {/* Official Logo */}
+          <div className="relative w-32 h-32 flex-shrink-0">
+            <Image 
+              src="/logo.png" 
+              alt="NTBA Logo" 
+              fill 
+              className="object-contain"
+              fallback="https://picsum.photos/seed/school/200/200"
+            />
           </div>
-          <div className="flex flex-col text-left">
-            <h1 className="text-4xl font-black text-[#d32f2f] tracking-tighter leading-none uppercase mb-2">
+          
+          <div className="flex flex-col text-center flex-1">
+            <h1 className="text-4xl font-black text-[#0022a1] tracking-tight leading-tight uppercase mb-1">
               New Testament Baptist Academy
             </h1>
-            <div className="text-[12px] leading-tight font-bold space-y-1 text-gray-700">
+            <div className="text-[11px] leading-tight font-bold space-y-0.5 text-gray-800">
               <p>Address: P.O. Box 15783, Kumasi - Ghana</p>
               <p>Location: Afarncho-Bronkrong (Red Park Area)</p>
               <p>Tel: +233 24 127 8727 / +233 24 427 9458</p>
-              <p className="text-[#d32f2f] italic">Motto: Knowledge in the light of God</p>
+              <div className="mt-2 inline-block bg-[#0022a1] text-[#f9d801] px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
+                Motto: God, Our Source of Knowledge
+              </div>
             </div>
           </div>
+
+          {/* Spacer for symmetry if needed, or another ID box */}
+          <div className="w-32 h-32 invisible flex-shrink-0" />
         </div>
-        <div className="h-1 bg-[#d32f2f] w-full" />
-        <div className="h-0.5 bg-[#1a365d] w-full mt-0.5" />
+        <div className="h-1.5 bg-[#f9d801] w-full" />
+        <div className="h-0.5 bg-[#0022a1] w-full mt-0.5" />
       </div>
 
       {/* Title Banner */}
-      <div className="bg-[#1a365d] text-white py-2 px-6 rounded-md text-center mb-8 shadow-sm">
-        <h2 className="text-xl font-black tracking-[0.3em] uppercase">Pupil's Terminal Report</h2>
+      <div className="bg-[#0022a1] text-[#f9d801] py-1.5 px-6 rounded-sm text-center mb-6 shadow-sm mx-4">
+        <h2 className="text-lg font-black tracking-[0.2em] uppercase italic">Pupil's Terminal Report</h2>
       </div>
 
       {/* Student Profile Grid */}
-      <div className="grid grid-cols-2 gap-x-12 gap-y-4 text-[14px] mb-10 px-4">
+      <div className="grid grid-cols-2 gap-x-10 gap-y-3 text-[13px] mb-6 px-6">
         {[
-          { label: "NAME OF PUPIL:", value: studentName, isUpper: true, isBold: true },
+          { label: "NAME OF PUPIL:", value: studentName, isUpper: true, isBold: true, color: "text-[#0022a1]" },
           { label: "CLASS:", value: metadata.class },
-          { label: "ACADEMIC YEAR:", value: `20${metadata.academicYearStart} / 20${metadata.academicYearEnd}` },
+          { label: "ACADEMIC YEAR:", value: `${metadata.academicYearStart} / ${metadata.academicYearEnd}` },
           { label: "TERM:", value: metadata.term },
           { label: "NO. ON ROLL:", value: metadata.noOnRoll },
           { label: "POSITION:", value: metadata.position },
           { label: "CLOSING DATE:", value: metadata.closingDate },
           { label: "NEXT TERM BEGINS:", value: metadata.nextTermBegins },
         ].map((item, i) => (
-          <div key={i} className="flex border-b-[1.5px] border-gray-400 border-dotted pb-1 items-end">
-            <span className="font-bold text-[11px] text-gray-600 min-w-[120px]">{item.label}</span>
-            <span className={`flex-1 text-center ${item.isUpper ? 'uppercase' : ''} ${item.isBold ? 'font-black text-lg' : 'font-bold'}`}>
+          <div key={i} className="flex border-b-[1.5px] border-gray-300 border-dotted pb-0.5 items-end">
+            <span className="font-bold text-[10px] text-gray-600 min-w-[110px] uppercase">{item.label}</span>
+            <span className={`flex-1 text-center font-bold ${item.isUpper ? 'uppercase' : ''} ${item.isBold ? 'text-base font-black' : ''}`}>
               {item.value}
             </span>
           </div>
@@ -66,49 +79,44 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
       </div>
 
       {/* Grades Table */}
-      <div className="relative mb-10 px-2">
-        {/* Large Faded Watermark */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none select-none">
-           <svg viewBox="0 0 24 24" className="w-[120mm] h-[120mm]" fill="currentColor">
-              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM3.89 9.5l8.11 4.42 8.11-4.42-8.11-4.42L3.89 9.5z" />
-            </svg>
+      <div className="relative mb-6 px-4">
+        {/* Watermark */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none select-none">
+           <Image src="/logo.png" alt="watermark" width={400} height={400} className="grayscale" />
         </div>
 
-        <div className="border-[2px] border-[#1a365d] bg-white relative z-10">
-          <table className="w-full text-center text-[12px] border-collapse">
+        <div className="border-[1.5px] border-[#0022a1] bg-white relative z-10 overflow-hidden rounded-sm">
+          <table className="w-full text-center text-[11px] border-collapse">
             <thead>
-              <tr className="border-b-[2px] border-[#1a365d] bg-gray-50/50">
-                <th rowSpan={2} className="border-r-[2px] border-[#1a365d] p-3 text-left w-[40%] font-black uppercase tracking-wider">SUBJECTS</th>
-                <th className="border-r border-[#1a365d] p-1 font-black text-[10px]">CLASS SCORE</th>
-                <th className="border-r border-[#1a365d] p-1 font-black text-[10px]">EXAM SCORE</th>
-                <th className="border-r border-[#1a365d] p-1 font-black text-[10px]">TOTAL SCORE</th>
-                <th rowSpan={2} className="border-r border-[#1a365d] p-2 font-black text-[10px] w-24">POSITION IN SUBJECT</th>
-                <th rowSpan={2} className="p-2 font-black text-[10px]">REMARKS</th>
+              <tr className="border-b-[1.5px] border-[#0022a1] bg-[#0022a1]/5">
+                <th rowSpan={2} className="border-r-[1.5px] border-[#0022a1] p-2 text-left w-[40%] font-black uppercase tracking-wider">SUBJECTS</th>
+                <th colSpan={2} className="border-r border-[#0022a1] p-1 font-black text-[10px] uppercase">Assessment Scores</th>
+                <th rowSpan={2} className="border-r border-[#0022a1] p-1 font-black text-[10px] uppercase">Total (100%)</th>
+                <th rowSpan={2} className="border-r border-[#0022a1] p-1 font-black text-[10px] w-20 uppercase">Pos.</th>
+                <th rowSpan={2} className="p-1 font-black text-[10px] uppercase">Remarks</th>
               </tr>
-              <tr className="border-b-[2px] border-[#1a365d] bg-gray-50/50">
-                <th className="border-r border-[#1a365d] p-1.5 font-bold text-blue-800">50%</th>
-                <th className="border-r border-[#1a365d] p-1.5 font-bold text-blue-800">50%</th>
-                <th className="border-r border-[#1a365d] p-1.5 font-bold text-red-700">100%</th>
+              <tr className="border-b-[1.5px] border-[#0022a1] bg-[#0022a1]/5">
+                <th className="border-r border-[#0022a1] p-1 font-bold text-[#0022a1]">Class (50%)</th>
+                <th className="border-r border-[#0022a1] p-1 font-bold text-[#0022a1]">Exam (50%)</th>
               </tr>
             </thead>
             <tbody>
               {results.map((item, idx) => (
-                <tr key={idx} className="border-b border-[#1a365d] hover:bg-gray-50/30 transition-colors">
-                  <td className="border-r-[2px] border-[#1a365d] p-2.5 text-left font-bold uppercase text-[11px] pl-4">{item.name}</td>
-                  <td className="border-r border-[#1a365d] p-2 font-medium">{item.classWeighted.toFixed(0)}</td>
-                  <td className="border-r border-[#1a365d] p-2 font-medium">{item.examWeighted.toFixed(0)}</td>
-                  <td className="border-r border-[#1a365d] p-2 font-black text-[#1a365d] text-[14px] bg-blue-50/20">{item.finalScore.toFixed(0)}</td>
-                  <td className="border-r border-[#1a365d] p-2 text-gray-400">-</td>
-                  <td className="p-2 italic text-[11px] font-medium">
+                <tr key={idx} className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50/50 transition-colors">
+                  <td className="border-r-[1.5px] border-[#0022a1] p-2 text-left font-bold uppercase text-[10px] pl-4">{item.name}</td>
+                  <td className="border-r border-gray-200 p-1.5 font-medium">{item.classWeighted.toFixed(0)}</td>
+                  <td className="border-r border-gray-200 p-1.5 font-medium">{item.examWeighted.toFixed(0)}</td>
+                  <td className="border-r border-gray-200 p-1.5 font-black text-[#0022a1] text-[13px] bg-[#0022a1]/5">{item.finalScore.toFixed(0)}</td>
+                  <td className="border-r border-gray-200 p-1.5 text-gray-400">-</td>
+                  <td className="p-1.5 italic text-[10px] font-medium">
                     {item.finalScore >= 80 ? 'Excellent' : item.finalScore >= 70 ? 'Very Good' : item.finalScore >= 60 ? 'Good' : item.finalScore >= 50 ? 'Credit' : 'Pass'}
                   </td>
                 </tr>
               ))}
-              <tr className="bg-[#1a365d] text-white font-black">
-                <td colSpan={3} className="border-r border-white p-3 text-right tracking-[0.2em] pr-6">GRAND TOTAL:</td>
-                <td className="border-r border-white p-3 text-xl">{grandTotal.toFixed(0)}</td>
-                <td className="border-r border-white p-3"></td>
-                <td className="p-3"></td>
+              <tr className="bg-[#0022a1] text-[#f9d801] font-black border-t-[1.5px] border-[#0022a1]">
+                <td colSpan={3} className="border-r border-[#f9d801]/30 p-2 text-right tracking-widest pr-6 uppercase">Grand Total:</td>
+                <td className="border-r border-[#f9d801]/30 p-2 text-lg">{grandTotal.toFixed(0)}</td>
+                <td colSpan={2} className="p-2 text-[10px] text-right pr-4 italic">Average: {average.toFixed(1)}%</td>
               </tr>
             </tbody>
           </table>
@@ -116,57 +124,57 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
       </div>
 
       {/* Behavior & Remarks */}
-      <div className="space-y-5 text-[14px] px-4 mb-16">
-        <div className="grid grid-cols-2 gap-10">
-          <div className="flex border-b border-gray-400 border-dotted pb-1 items-end">
-            <span className="font-bold text-[11px] min-w-[100px]">ATTENDANCE:</span>
+      <div className="space-y-4 text-[13px] px-6 mb-12">
+        <div className="grid grid-cols-2 gap-8">
+          <div className="flex border-b border-gray-300 border-dotted pb-0.5 items-end">
+            <span className="font-bold text-[10px] min-w-[90px] uppercase">ATTENDANCE:</span>
             <span className="flex-1 text-center font-bold">{metadata.attendance}</span>
-            <span className="mx-2 text-gray-400 text-[10px]">OUT OF</span>
+            <span className="mx-2 text-gray-400 text-[9px] font-bold">OUT OF</span>
             <span className="flex-1 text-center font-bold">{metadata.attendanceOutOf}</span>
           </div>
-          <div className="flex border-b border-gray-400 border-dotted pb-1 items-end">
-            <span className="font-bold text-[11px] min-w-[120px]">PROMOTED TO:</span>
-            <span className="flex-1 text-center font-bold text-red-700">{metadata.promotedTo || 'N/A'}</span>
+          <div className="flex border-b border-gray-300 border-dotted pb-0.5 items-end">
+            <span className="font-bold text-[10px] min-w-[110px] uppercase">PROMOTED TO:</span>
+            <span className="flex-1 text-center font-black text-blue-900">{metadata.promotedTo || 'N/A'}</span>
           </div>
         </div>
 
-        <div className="flex border-b border-gray-400 border-dotted pb-1 items-end">
-          <span className="font-bold text-[11px] min-w-[100px]">ATTITUDE:</span>
+        <div className="flex border-b border-gray-300 border-dotted pb-0.5 items-end">
+          <span className="font-bold text-[10px] min-w-[90px] uppercase">ATTITUDE:</span>
           <span className="flex-1 italic font-medium pl-4">{metadata.attitude}</span>
         </div>
 
-        <div className="flex border-b border-gray-400 border-dotted pb-1 items-end">
-          <span className="font-bold text-[11px] min-w-[100px]">INTEREST:</span>
+        <div className="flex border-b border-gray-300 border-dotted pb-0.5 items-end">
+          <span className="font-bold text-[10px] min-w-[90px] uppercase">INTEREST:</span>
           <span className="flex-1 italic font-medium pl-4">{metadata.interest}</span>
         </div>
 
-        <div className="space-y-2 pt-4">
-          <div className="flex border-b border-gray-400 border-dotted min-h-[45px] items-end">
-            <span className="font-bold text-[11px] min-w-[180px]">CLASS TEACHER'S REMARKS:</span>
-            <span className="flex-1 italic text-sm font-medium pb-1">{metadata.classTeacherRemarks}</span>
+        <div className="space-y-3 pt-2">
+          <div className="flex border-b border-gray-300 border-dotted min-h-[40px] items-end">
+            <span className="font-bold text-[10px] min-w-[160px] uppercase">CLASS TEACHER'S REMARKS:</span>
+            <span className="flex-1 italic text-[12px] font-medium pb-0.5 leading-tight">{metadata.classTeacherRemarks}</span>
           </div>
 
-          <div className="flex border-b border-gray-400 border-dotted min-h-[45px] items-end">
-            <span className="font-bold text-[11px] min-w-[180px]">HEAD TEACHER'S REMARKS:</span>
-            <span className="flex-1 italic text-sm font-medium pb-1">{metadata.headTeacherRemarks}</span>
+          <div className="flex border-b border-gray-300 border-dotted min-h-[40px] items-end">
+            <span className="font-bold text-[10px] min-w-[160px] uppercase">HEAD TEACHER'S REMARKS:</span>
+            <span className="flex-1 italic text-[12px] font-medium pb-0.5 leading-tight">{metadata.headTeacherRemarks}</span>
           </div>
         </div>
       </div>
 
       {/* Validation Section */}
-      <div className="mt-auto pt-16 flex justify-between px-12 text-[12px] font-bold text-[#1a365d]">
-        <div className="text-center w-[220px]">
-          <div className="w-full h-12 border-b border-gray-400 mb-2 italic text-gray-300 font-normal">Signature</div>
-          <div className="border-t-2 border-[#1a365d] pt-2 uppercase tracking-tighter">Class Teacher's Signature</div>
+      <div className="mt-auto pt-8 pb-8 flex justify-between px-10 text-[11px] font-bold text-[#0022a1]">
+        <div className="text-center w-[200px]">
+          <div className="w-full h-10 border-b border-gray-400 mb-1.5" />
+          <div className="border-t-[1.5px] border-[#0022a1] pt-1 uppercase tracking-tighter">Class Teacher</div>
         </div>
-        <div className="text-center w-[280px]">
-          <div className="w-full h-16 relative flex items-center justify-center">
+        <div className="text-center w-[250px]">
+          <div className="w-full h-12 relative flex items-center justify-center">
             {/* Stamp Placeholder */}
-            <div className="absolute w-24 h-24 border-2 border-[#1a365d]/20 rounded-full flex items-center justify-center rotate-12 opacity-30 select-none pointer-events-none">
-              <span className="text-[10px] text-center leading-none">OFFICIAL SCHOOL STAMP</span>
+            <div className="absolute w-20 h-20 border-2 border-[#0022a1]/10 rounded-full flex items-center justify-center rotate-12 opacity-20">
+              <span className="text-[8px] text-center leading-none uppercase font-black">Official School Stamp</span>
             </div>
           </div>
-          <div className="border-t-2 border-[#1a365d] pt-2 uppercase tracking-tighter">Head Teacher's Signature & Stamp</div>
+          <div className="border-t-[1.5px] border-[#0022a1] pt-1 uppercase tracking-tighter">Head Teacher & Stamp</div>
         </div>
       </div>
     </div>

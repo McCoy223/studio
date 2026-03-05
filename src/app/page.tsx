@@ -1,12 +1,12 @@
+
 "use client";
 
 import React, { useState } from "react";
 import GradeForm from "@/components/GradeForm";
-import GradeReport from "@/components/GradeReport";
 import AIRecommendations from "@/components/AIRecommendations";
 import PrintableReport from "@/components/PrintableReport";
 import { CalculatedSubject, ReportMetadata } from "@/lib/grading";
-import { GraduationCap, BarChart3, ChevronLeft, Search, Printer, FileText, Download } from "lucide-react";
+import { GraduationCap, BarChart3, ChevronLeft, Search, Download, FileText, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function GradeWisePro() {
@@ -17,6 +17,7 @@ export default function GradeWisePro() {
   } | null>(null);
 
   const handlePrint = () => {
+    // Optimization for immediate "Save as PDF" workflow
     window.print();
   };
 
@@ -55,7 +56,7 @@ export default function GradeWisePro() {
                   Terminal Report <span className="text-accent">Generator.</span>
                 </h1>
                 <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
-                  Automate the generation of official terminal reports for "New Testament Baptist Academy" with precision and AI insights.
+                  Automate official terminal reports for <span className="text-primary font-bold">New Testament Baptist Academy</span> with school branding and AI analysis.
                 </p>
               </div>
 
@@ -93,7 +94,7 @@ export default function GradeWisePro() {
                 </h1>
               </div>
               <div className="flex gap-3">
-                <Button onClick={handlePrint} variant="default" className="bg-primary hover:bg-primary/90 h-12 px-6 rounded-full shadow-lg">
+                <Button onClick={handlePrint} variant="default" className="bg-[#0022a1] hover:bg-[#001a80] h-12 px-6 rounded-full shadow-lg text-white">
                   <Download className="mr-2 h-5 w-5" />
                   Export as PDF
                 </Button>
@@ -106,7 +107,7 @@ export default function GradeWisePro() {
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-12 print:block">
               <div className="xl:col-span-8 print:block">
                 {/* Printable A4 Container */}
-                <div className="bg-muted/30 rounded-[2rem] p-12 print:p-0 print:bg-white">
+                <div className="bg-muted/30 rounded-[2rem] p-12 print:p-0 print:bg-white flex justify-center">
                   <PrintableReport 
                     studentName={assessmentData.studentName} 
                     results={assessmentData.results} 
@@ -119,20 +120,20 @@ export default function GradeWisePro() {
                 <AIRecommendations studentName={assessmentData.studentName} results={assessmentData.results} />
                 
                 <div className="bg-white rounded-3xl p-8 shadow-xl border border-primary/5 space-y-6">
-                  <h3 className="text-xl font-bold text-primary flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-[#0022a1] flex items-center gap-2">
                     <FileText className="h-5 w-5" />
                     Official PDF Export
                   </h3>
                   <div className="space-y-4">
-                    <p className="text-sm text-muted-foreground">
-                      To save as a high-quality PDF in the correct A4 size:
+                    <p className="text-sm text-muted-foreground font-medium">
+                      To download a perfect A4 document:
                     </p>
-                    <ul className="text-sm text-muted-foreground list-decimal pl-5 space-y-2">
-                      <li>Click <strong>Export as PDF</strong></li>
-                      <li>Select <strong>Save as PDF</strong> in the Printer dropdown</li>
-                      <li>Set Paper Size to <strong>A4</strong></li>
-                      <li>Ensure <strong>Background Graphics</strong> is checked</li>
-                      <li>Set Margins to <strong>None</strong></li>
+                    <ul className="text-sm text-muted-foreground list-decimal pl-5 space-y-3">
+                      <li>Click <strong className="text-primary">Export as PDF</strong></li>
+                      <li>Select <strong className="text-primary">Save as PDF</strong> in your browser's print menu</li>
+                      <li>Set Paper Size to <strong className="text-primary">A4</strong></li>
+                      <li>Check <strong className="text-primary">Background Graphics</strong> (Crucial for colors/logo)</li>
+                      <li>Set Margins to <strong className="text-primary">None</strong></li>
                     </ul>
                   </div>
                 </div>
