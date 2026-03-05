@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -6,7 +5,7 @@ import GradeForm from "@/components/GradeForm";
 import AIRecommendations from "@/components/AIRecommendations";
 import PrintableReport from "@/components/PrintableReport";
 import { CalculatedSubject, ReportMetadata } from "@/lib/grading";
-import { GraduationCap, BarChart3, ChevronLeft, Search, Download, FileText, Printer, CheckCircle2 } from "lucide-react";
+import { GraduationCap, BarChart3, ChevronLeft, Download, FileText, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function GradeWisePro() {
@@ -14,6 +13,7 @@ export default function GradeWisePro() {
     studentName: string;
     results: CalculatedSubject[];
     metadata: ReportMetadata;
+    logoUrl?: string;
   } | null>(null);
 
   const handlePrint = () => {
@@ -119,6 +119,7 @@ export default function GradeWisePro() {
                     studentName={assessmentData.studentName} 
                     results={assessmentData.results} 
                     metadata={assessmentData.metadata} 
+                    logoUrl={assessmentData.logoUrl}
                   />
                 </div>
               </div>
@@ -163,7 +164,7 @@ export default function GradeWisePro() {
     </div>
   );
 
-  function handleCalculate(studentName: string, results: CalculatedSubject[], metadata: ReportMetadata) {
-    setAssessmentData({ studentName, results, metadata });
+  function handleCalculate(studentName: string, results: CalculatedSubject[], metadata: ReportMetadata, logoUrl?: string) {
+    setAssessmentData({ studentName, results, metadata, logoUrl });
   }
 }

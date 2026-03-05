@@ -1,20 +1,23 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { GraduationCap, BookOpen, PenTool, ClipboardCheck, Trash2, Calendar, FileText } from "lucide-react";
+import { GraduationCap, BookOpen, PenTool, ClipboardCheck, Trash2, FileText, Image as ImageIcon, X } from "lucide-react";
 import { DEFAULT_SUBJECTS, SubjectGrade, calculateSubject, CalculatedSubject, ReportMetadata } from "@/lib/grading";
 
 interface GradeFormProps {
-  onCalculate: (studentName: string, results: CalculatedSubject[], metadata: ReportMetadata) => void;
+  onCalculate: (studentName: string, results: CalculatedSubject[], metadata: ReportMetadata, logoUrl?: string) => void;
 }
 
 export default function GradeForm({ onCalculate }: GradeFormProps) {
   const [studentName, setStudentName] = useState("");
+  const [logoUrl, setLogoUrl] = useState<string | undefined>(undefined);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  
   const [metadata, setMetadata] = useState<ReportMetadata>({
     academicYearStart: "2024",
     academicYearEnd: "2025",
@@ -49,14 +52,31 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
     setMetadata(prev => ({ ...prev, [field]: value }));
   };
 
+  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setLogoUrl(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removeLogo = () => {
+    setLogoUrl(undefined);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const results = subjectGrades.map(calculateSubject);
-    onCalculate(studentName || "Student", results, metadata);
+    onCalculate(studentName || "Student", results, metadata, logoUrl);
   };
 
   const handleReset = () => {
     setStudentName("");
+    setLogoUrl(undefined);
     setMetadata({
       academicYearStart: "2024",
       academicYearEnd: "2025",
@@ -75,10 +95,59 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
       headTeacherRemarks: ""
     });
     setSubjectGrades(DEFAULT_SUBJECTS.map(name => ({ name, classRaw: 0, examRaw: 0 })));
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-4xl mx-auto">
+      {/* School Customization */}
+      <Card className="border-none shadow-xl bg-white/80 backdrop-blur-sm overflow-hidden">
+        <CardHeader className="bg-primary/5">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-primary/10 rounded-lg text-primary">
+              <ImageIcon className="h-6 w-6" />
+            </div>
+            <div>
+              <CardTitle className="text-2xl font-bold tracking-tight">School Branding</CardTitle>
+              <CardDescription>Upload the New Testament Baptist Academy logo.</CardDescription>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="pt-6">
+          <div className="flex flex-col sm:flex-row items-center gap-6">
+            <div className="relative group">
+              <div className="w-32 h-32 rounded-2xl border-2 border-dashed border-primary/20 flex items-center justify-center bg-muted overflow-hidden">
+                {logoUrl ? (
+                  <img src={logoUrl} alt="Logo Preview" className="w-full h-full object-contain" />
+                ) : (
+                  <ImageIcon className="h-10 w-10 text-muted-foreground/40" />
+                )}
+              </div>
+              {logoUrl && (
+                <button 
+                  type="button"
+                  onClick={removeLogo}
+                  className="absolute -top-2 -right-2 bg-destructive text-white p-1 rounded-full shadow-lg hover:scale-110 transition-transform"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+            <div className="space-y-3 flex-1">
+              <Label className="text-sm font-bold text-primary uppercase tracking-widest">School Logo (PNG/JPG)</Label>
+              <Input 
+                ref={fileInputRef}
+                type="file" 
+                accept="image/*" 
+                onChange={handleLogoUpload}
+                className="cursor-pointer file:bg-primary file:text-white file:border-none file:rounded file:px-3 file:py-1 file:mr-4 file:font-bold file:hover:bg-primary/90"
+              />
+              <p className="text-xs text-muted-foreground">Transparent PNG recommended for best results on PDF export.</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Student Info */}
       <Card className="border-none shadow-xl bg-white/80 backdrop-blur-sm">
         <CardHeader>

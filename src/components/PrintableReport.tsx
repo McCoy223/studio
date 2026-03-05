@@ -7,9 +7,10 @@ interface PrintableReportProps {
   studentName: string;
   results: CalculatedSubject[];
   metadata: ReportMetadata;
+  logoUrl?: string;
 }
 
-export default function PrintableReport({ studentName, results, metadata }: PrintableReportProps) {
+export default function PrintableReport({ studentName, results, metadata, logoUrl }: PrintableReportProps) {
   const grandTotal = results.reduce((acc, curr) => acc + curr.finalScore, 0);
 
   return (
@@ -19,17 +20,19 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
         
         {/* Header Section */}
         <div className="flex justify-between items-start mb-4">
-          {/* Logo - Points to root /logo.png which Next.js serves from public/ */}
-          <div className="relative w-36 h-36 flex-shrink-0">
-            <img 
-              src="/logo.png" 
-              alt="NTBA Logo" 
-              className="w-full h-full object-contain"
-              onError={(e) => {
-                // Fallback for development if logo isn't uploaded yet
-                (e.currentTarget as HTMLImageElement).src = "https://picsum.photos/seed/school-logo/200/200";
-              }}
-            />
+          {/* Custom Logo Upload */}
+          <div className="relative w-36 h-36 flex-shrink-0 flex items-center justify-center">
+            {logoUrl ? (
+              <img 
+                src={logoUrl} 
+                alt="School Logo" 
+                className="max-w-full max-h-full object-contain"
+              />
+            ) : (
+              <div className="w-full h-full border-2 border-dashed border-primary/20 flex items-center justify-center text-[10px] text-muted-foreground uppercase text-center font-bold px-2">
+                No Logo<br/>Uploaded
+              </div>
+            )}
           </div>
           
           <div className="flex-1 text-center pt-2">
@@ -123,7 +126,7 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
         <div className="relative mb-10 px-2 flex-grow">
           {/* Watermark */}
           <div className="absolute inset-0 flex items-center justify-center opacity-[0.05] pointer-events-none">
-             <img src="/logo.png" alt="watermark" className="w-[500px] grayscale" />
+             {logoUrl && <img src={logoUrl} alt="watermark" className="w-[500px] grayscale" />}
           </div>
 
           <table className="w-full border-collapse border-[3px] border-[#0022a1] text-[14px] relative z-10 bg-white/60">
