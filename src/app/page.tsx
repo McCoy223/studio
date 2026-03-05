@@ -1,29 +1,80 @@
-
 "use client";
 
 import React, { useState } from "react";
 import GradeForm from "@/components/GradeForm";
 import AIRecommendations from "@/components/AIRecommendations";
 import PrintableReport from "@/components/PrintableReport";
-import { CalculatedSubject, ReportMetadata } from "@/lib/grading";
-import { GraduationCap, BarChart3, ChevronLeft, Download, FileText, CheckCircle2, Layout } from "lucide-react";
+import { CalculatedSubject, ReportMetadata, SubjectGrade, DEFAULT_SUBJECTS } from "@/lib/grading";
+import { GraduationCap, BarChart3, ChevronLeft, Download, FileText, CheckCircle2, Layout, Edit3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function GradeWisePro() {
-  const [assessmentData, setAssessmentData] = useState<{
-    studentName: string;
-    results: CalculatedSubject[];
-    metadata: ReportMetadata;
-    logoUrl?: string;
-  } | null>(null);
+  const [isViewingReport, setIsViewingReport] = useState(false);
+  
+  // Lifted Form State
+  const [studentName, setStudentName] = useState("");
+  const [logoUrl, setLogoUrl] = useState<string | undefined>(undefined);
+  const [metadata, setMetadata] = useState<ReportMetadata>({
+    academicYearStart: "2024",
+    academicYearEnd: "2025",
+    term: "First Term",
+    class: "Basic 1",
+    noOnRoll: "35",
+    position: "1st",
+    closingDate: "2024-12-15",
+    nextTermBegins: "2025-01-08",
+    attendance: "60",
+    attendanceOutOf: "65",
+    promotedTo: "",
+    attitude: "Good",
+    interest: "Sports",
+    classTeacherRemarks: "",
+    headTeacherRemarks: "",
+    template: "ntba-official"
+  });
+  const [subjectGrades, setSubjectGrades] = useState<SubjectGrade[]>(
+    DEFAULT_SUBJECTS.map(name => ({ name, classRaw: 0, examRaw: 0 }))
+  );
+
+  const [calculatedResults, setCalculatedResults] = useState<CalculatedSubject[]>([]);
 
   const handlePrint = () => {
     window.print();
   };
 
-  function handleCalculate(studentName: string, results: CalculatedSubject[], metadata: ReportMetadata, logoUrl?: string) {
-    setAssessmentData({ studentName, results, metadata, logoUrl });
-  }
+  const handleCalculate = (name: string, results: CalculatedSubject[], meta: ReportMetadata, logo?: string) => {
+    setCalculatedResults(results);
+    setIsViewingReport(true);
+  };
+
+  const handleEdit = () => {
+    setIsViewingReport(false);
+  };
+
+  const handleReset = () => {
+    setStudentName("");
+    setLogoUrl(undefined);
+    setMetadata({
+      academicYearStart: "2024",
+      academicYearEnd: "2025",
+      term: "First Term",
+      class: "Basic 1",
+      noOnRoll: "35",
+      position: "1st",
+      closingDate: "2024-12-15",
+      nextTermBegins: "2025-01-08",
+      attendance: "60",
+      attendanceOutOf: "65",
+      promotedTo: "",
+      attitude: "Good",
+      interest: "Sports",
+      classTeacherRemarks: "",
+      headTeacherRemarks: "",
+      template: "ntba-official"
+    });
+    setSubjectGrades(DEFAULT_SUBJECTS.map(name => ({ name, classRaw: 0, examRaw: 0 })));
+    setIsViewingReport(false);
+  };
 
   return (
     <div className="min-h-screen pb-20 selection:bg-accent selection:text-accent-foreground">
@@ -45,7 +96,7 @@ export default function GradeWisePro() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 pt-12">
-        {!assessmentData ? (
+        {!isViewingReport ? (
           <div className="grid lg:grid-cols-2 gap-16 items-start print:hidden">
             <div className="space-y-8 lg:sticky lg:top-24 animate-in fade-in slide-in-from-left-8 duration-700">
               <div className="space-y-4">
@@ -85,7 +136,18 @@ export default function GradeWisePro() {
             </div>
 
             <div>
-              <GradeForm onCalculate={handleCalculate} />
+              <GradeForm 
+                onCalculate={handleCalculate}
+                studentName={studentName}
+                setStudentName={setStudentName}
+                logoUrl={logoUrl}
+                setLogoUrl={setLogoUrl}
+                metadata={metadata}
+                setMetadata={setMetadata}
+                subjectGrades={subjectGrades}
+                setSubjectGrades={setSubjectGrades}
+                onReset={handleReset}
+              />
             </div>
           </div>
         ) : (
@@ -95,14 +157,14 @@ export default function GradeWisePro() {
               <div>
                 <Button 
                   variant="ghost" 
-                  onClick={() => setAssessmentData(null)} 
+                  onClick={handleEdit} 
                   className="mb-4 -ml-2 text-muted-foreground hover:text-primary transition-colors"
                 >
                   <ChevronLeft className="h-4 w-4 mr-1" />
-                  Back to Form
+                  Edit Information
                 </Button>
                 <h1 className="text-4xl font-black text-primary tracking-tight">
-                  Report Preview: <span className="text-accent">{assessmentData.studentName}</span>
+                  Report Preview: <span className="text-accent">{studentName}</span>
                 </h1>
               </div>
               <div className="flex gap-3">
@@ -110,8 +172,9 @@ export default function GradeWisePro() {
                   <Download className="mr-2 h-5 w-5" />
                   Export as PDF
                 </Button>
-                <Button onClick={() => setAssessmentData(null)} variant="outline" className="h-12 px-6 rounded-full border-primary/20">
-                  New Assessment
+                <Button onClick={handleEdit} variant="outline" className="h-12 px-6 rounded-full border-primary/20">
+                  <Edit3 className="mr-2 h-4 w-4" />
+                  Edit Scores
                 </Button>
               </div>
             </div>
@@ -120,16 +183,16 @@ export default function GradeWisePro() {
               <div className="xl:col-span-8 print:block">
                 <div className="bg-white rounded-[2rem] p-12 print:p-0 print:bg-white flex justify-center shadow-inner border border-gray-100">
                   <PrintableReport 
-                    studentName={assessmentData.studentName} 
-                    results={assessmentData.results} 
-                    metadata={assessmentData.metadata} 
-                    logoUrl={assessmentData.logoUrl}
+                    studentName={studentName} 
+                    results={calculatedResults} 
+                    metadata={metadata} 
+                    logoUrl={logoUrl}
                   />
                 </div>
               </div>
               
               <div className="xl:col-span-4 space-y-8 print:hidden">
-                <AIRecommendations studentName={assessmentData.studentName} results={assessmentData.results} />
+                <AIRecommendations studentName={studentName} results={calculatedResults} />
                 
                 <div className="bg-white rounded-3xl p-8 shadow-xl border border-primary/5 space-y-6">
                   <h3 className="text-xl font-bold text-primary flex items-center gap-2">
@@ -145,7 +208,7 @@ export default function GradeWisePro() {
                       <li>Select <strong className="text-primary">Save as PDF</strong></li>
                       <li>Set Paper Size to <strong className="text-primary">A4</strong></li>
                       <li>Enable <strong className="text-primary">"Background Graphics"</strong></li>
-                      <li>Set Margins to <strong className="text-primary">Default</strong></li>
+                      <li>Set Margins to <strong className="text-primary">Default</strong> or <strong className="text-primary">None</strong></li>
                     </ul>
                   </div>
                 </div>

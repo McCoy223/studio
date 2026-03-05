@@ -1,47 +1,41 @@
-
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { GraduationCap, BookOpen, PenTool, ClipboardCheck, Trash2, FileText, Image as ImageIcon, X, LayoutTemplate } from "lucide-react";
-import { DEFAULT_SUBJECTS, SubjectGrade, calculateSubject, CalculatedSubject, ReportMetadata, ReportTemplate } from "@/lib/grading";
+import { GraduationCap, BookOpen, Trash2, Image as ImageIcon, X, LayoutTemplate, FileText } from "lucide-react";
+import { SubjectGrade, calculateSubject, CalculatedSubject, ReportMetadata, ReportTemplate } from "@/lib/grading";
 
 interface GradeFormProps {
   onCalculate: (studentName: string, results: CalculatedSubject[], metadata: ReportMetadata, logoUrl?: string) => void;
+  studentName: string;
+  setStudentName: (val: string) => void;
+  logoUrl: string | undefined;
+  setLogoUrl: (val: string | undefined) => void;
+  metadata: ReportMetadata;
+  setMetadata: (val: ReportMetadata | ((prev: ReportMetadata) => ReportMetadata)) => void;
+  subjectGrades: SubjectGrade[];
+  setSubjectGrades: (val: SubjectGrade[]) => void;
+  onReset: () => void;
 }
 
-export default function GradeForm({ onCalculate }: GradeFormProps) {
-  const [studentName, setStudentName] = useState("");
-  const [logoUrl, setLogoUrl] = useState<string | undefined>(undefined);
+export default function GradeForm({ 
+  onCalculate, 
+  studentName, 
+  setStudentName, 
+  logoUrl, 
+  setLogoUrl, 
+  metadata, 
+  setMetadata, 
+  subjectGrades, 
+  setSubjectGrades,
+  onReset
+}: GradeFormProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  
-  const [metadata, setMetadata] = useState<ReportMetadata>({
-    academicYearStart: "2024",
-    academicYearEnd: "2025",
-    term: "First Term",
-    class: "Basic 1",
-    noOnRoll: "35",
-    position: "1st",
-    closingDate: "2024-12-15",
-    nextTermBegins: "2025-01-08",
-    attendance: "60",
-    attendanceOutOf: "65",
-    promotedTo: "",
-    attitude: "Good",
-    interest: "Sports",
-    classTeacherRemarks: "",
-    headTeacherRemarks: "",
-    template: "ntba-official"
-  });
-
-  const [subjectGrades, setSubjectGrades] = useState<SubjectGrade[]>(
-    DEFAULT_SUBJECTS.map(name => ({ name, classRaw: 0, examRaw: 0 }))
-  );
 
   const handleScoreChange = (index: number, field: "classRaw" | "examRaw", value: string) => {
     const numValue = Math.max(0, parseFloat(value) || 0);
@@ -75,31 +69,6 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
     e.preventDefault();
     const results = subjectGrades.map(calculateSubject);
     onCalculate(studentName || "Student", results, metadata, logoUrl);
-  };
-
-  const handleReset = () => {
-    setStudentName("");
-    setLogoUrl(undefined);
-    setMetadata({
-      academicYearStart: "2024",
-      academicYearEnd: "2025",
-      term: "First Term",
-      class: "Basic 1",
-      noOnRoll: "35",
-      position: "1st",
-      closingDate: "2024-12-15",
-      nextTermBegins: "2025-01-08",
-      attendance: "60",
-      attendanceOutOf: "65",
-      promotedTo: "",
-      attitude: "Good",
-      interest: "Sports",
-      classTeacherRemarks: "",
-      headTeacherRemarks: "",
-      template: "ntba-official"
-    });
-    setSubjectGrades(DEFAULT_SUBJECTS.map(name => ({ name, classRaw: 0, examRaw: 0 })));
-    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   return (
@@ -332,7 +301,7 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
         <Button 
           type="button" 
           variant="outline" 
-          onClick={handleReset}
+          onClick={onReset}
           className="h-14 px-8"
         >
           <Trash2 className="h-5 w-5 mr-2" />
