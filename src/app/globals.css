@@ -24,11 +24,6 @@
     --input: 200 20% 85%;
     --ring: 200 34% 37%;
     --radius: 0.75rem;
-    --chart-1: 200 34% 37%;
-    --chart-2: 166 54% 52%;
-    --chart-3: 197 24% 88%;
-    --chart-4: 200 15% 45%;
-    --chart-5: 0 84.2% 60.2%;
   }
 }
 
@@ -42,32 +37,48 @@
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
   body {
     background-color: white !important;
     padding: 0 !important;
     margin: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
-  .print-hidden, header, footer, button, .print\:hidden {
+
+  header, footer, .print-hidden, button, .print\:hidden {
     display: none !important;
   }
+
   main {
     padding: 0 !important;
+    margin: 0 !important;
     max-width: none !important;
   }
+
   .max-w-7xl {
     max-width: none !important;
   }
+
   .print\:block {
     display: block !important;
   }
-  /* Remove shadows for print */
+
+  /* Reset shadows and force borders for professional PDF look */
   * {
     box-shadow: none !important;
-    border-color: #1a365d !important;
+    text-shadow: none !important;
   }
-}
 
-@page {
-  size: A4;
-  margin: 0;
+  .report-page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    padding: 15mm !important;
+    page-break-after: always;
+  }
 }

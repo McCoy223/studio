@@ -6,7 +6,7 @@ import GradeReport from "@/components/GradeReport";
 import AIRecommendations from "@/components/AIRecommendations";
 import PrintableReport from "@/components/PrintableReport";
 import { CalculatedSubject, ReportMetadata } from "@/lib/grading";
-import { GraduationCap, BarChart3, ChevronLeft, Search, Printer, FileText } from "lucide-react";
+import { GraduationCap, BarChart3, ChevronLeft, Search, Printer, FileText, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function GradeWisePro() {
@@ -15,10 +15,6 @@ export default function GradeWisePro() {
     results: CalculatedSubject[];
     metadata: ReportMetadata;
   } | null>(null);
-
-  const handleCalculate = (studentName: string, results: CalculatedSubject[], metadata: ReportMetadata) => {
-    setAssessmentData({ studentName, results, metadata });
-  };
 
   const handlePrint = () => {
     window.print();
@@ -98,8 +94,8 @@ export default function GradeWisePro() {
               </div>
               <div className="flex gap-3">
                 <Button onClick={handlePrint} variant="default" className="bg-primary hover:bg-primary/90 h-12 px-6 rounded-full shadow-lg">
-                  <Printer className="mr-2 h-5 w-5" />
-                  Print Official Report
+                  <Download className="mr-2 h-5 w-5" />
+                  Export as PDF
                 </Button>
                 <Button onClick={() => setAssessmentData(null)} variant="outline" className="h-12 px-6 rounded-full border-primary/20">
                   New Assessment
@@ -109,12 +105,14 @@ export default function GradeWisePro() {
 
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-12 print:block">
               <div className="xl:col-span-8 print:block">
-                {/* This is the component that strictly follows the image template */}
-                <PrintableReport 
-                  studentName={assessmentData.studentName} 
-                  results={assessmentData.results} 
-                  metadata={assessmentData.metadata} 
-                />
+                {/* Printable A4 Container */}
+                <div className="bg-muted/30 rounded-[2rem] p-12 print:p-0 print:bg-white">
+                  <PrintableReport 
+                    studentName={assessmentData.studentName} 
+                    results={assessmentData.results} 
+                    metadata={assessmentData.metadata} 
+                  />
+                </div>
               </div>
               
               <div className="xl:col-span-4 space-y-8 print:hidden">
@@ -123,18 +121,18 @@ export default function GradeWisePro() {
                 <div className="bg-white rounded-3xl p-8 shadow-xl border border-primary/5 space-y-6">
                   <h3 className="text-xl font-bold text-primary flex items-center gap-2">
                     <FileText className="h-5 w-5" />
-                    Printing Tips
+                    Official PDF Export
                   </h3>
                   <div className="space-y-4">
                     <p className="text-sm text-muted-foreground">
-                      For best results, set your browser print settings to:
+                      To save as a high-quality PDF in the correct A4 size:
                     </p>
-                    <ul className="text-sm text-muted-foreground list-disc pl-5 space-y-2">
-                      <li>Destination: Save as PDF / Select Printer</li>
-                      <li>Layout: Portrait</li>
-                      <li>Paper size: A4</li>
-                      <li>Margins: None / Default</li>
-                      <li>Background Graphics: Enabled</li>
+                    <ul className="text-sm text-muted-foreground list-decimal pl-5 space-y-2">
+                      <li>Click <strong>Export as PDF</strong></li>
+                      <li>Select <strong>Save as PDF</strong> in the Printer dropdown</li>
+                      <li>Set Paper Size to <strong>A4</strong></li>
+                      <li>Ensure <strong>Background Graphics</strong> is checked</li>
+                      <li>Set Margins to <strong>None</strong></li>
                     </ul>
                   </div>
                 </div>
@@ -156,4 +154,8 @@ export default function GradeWisePro() {
       </footer>
     </div>
   );
+
+  function handleCalculate(studentName: string, results: CalculatedSubject[], metadata: ReportMetadata) {
+    setAssessmentData({ studentName, results, metadata });
+  }
 }
