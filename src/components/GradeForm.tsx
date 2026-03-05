@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useRef } from "react";
@@ -6,8 +7,9 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { GraduationCap, BookOpen, PenTool, ClipboardCheck, Trash2, FileText, Image as ImageIcon, X } from "lucide-react";
-import { DEFAULT_SUBJECTS, SubjectGrade, calculateSubject, CalculatedSubject, ReportMetadata } from "@/lib/grading";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { GraduationCap, BookOpen, PenTool, ClipboardCheck, Trash2, FileText, Image as ImageIcon, X, LayoutTemplate } from "lucide-react";
+import { DEFAULT_SUBJECTS, SubjectGrade, calculateSubject, CalculatedSubject, ReportMetadata, ReportTemplate } from "@/lib/grading";
 
 interface GradeFormProps {
   onCalculate: (studentName: string, results: CalculatedSubject[], metadata: ReportMetadata, logoUrl?: string) => void;
@@ -33,7 +35,8 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
     attitude: "Good",
     interest: "Sports",
     classTeacherRemarks: "",
-    headTeacherRemarks: ""
+    headTeacherRemarks: "",
+    template: "ntba-official"
   });
 
   const [subjectGrades, setSubjectGrades] = useState<SubjectGrade[]>(
@@ -48,7 +51,7 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
     setSubjectGrades(updatedGrades);
   };
 
-  const handleMetadataChange = (field: keyof ReportMetadata, value: string) => {
+  const handleMetadataChange = (field: keyof ReportMetadata, value: any) => {
     setMetadata(prev => ({ ...prev, [field]: value }));
   };
 
@@ -92,7 +95,8 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
       attitude: "Good",
       interest: "Sports",
       classTeacherRemarks: "",
-      headTeacherRemarks: ""
+      headTeacherRemarks: "",
+      template: "ntba-official"
     });
     setSubjectGrades(DEFAULT_SUBJECTS.map(name => ({ name, classRaw: 0, examRaw: 0 })));
     if (fileInputRef.current) fileInputRef.current.value = "";
@@ -100,53 +104,76 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-4xl mx-auto">
-      {/* School Customization */}
-      <Card className="border-none shadow-xl bg-white/80 backdrop-blur-sm overflow-hidden">
-        <CardHeader className="bg-primary/5">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-primary/10 rounded-lg text-primary">
-              <ImageIcon className="h-6 w-6" />
+      {/* School Customization & Template */}
+      <div className="grid md:grid-cols-2 gap-6">
+        <Card className="border-none shadow-xl bg-white/80 backdrop-blur-sm overflow-hidden">
+          <CardHeader className="bg-primary/5">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-primary/10 rounded-lg text-primary">
+                <ImageIcon className="h-6 w-6" />
+              </div>
+              <CardTitle className="text-xl font-bold">School Branding</CardTitle>
             </div>
-            <div>
-              <CardTitle className="text-2xl font-bold tracking-tight">School Branding</CardTitle>
-              <CardDescription>Upload the New Testament Baptist Academy logo.</CardDescription>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="pt-6">
-          <div className="flex flex-col sm:flex-row items-center gap-6">
-            <div className="relative group">
-              <div className="w-32 h-32 rounded-2xl border-2 border-dashed border-primary/20 flex items-center justify-center bg-muted overflow-hidden">
-                {logoUrl ? (
-                  <img src={logoUrl} alt="Logo Preview" className="w-full h-full object-contain" />
-                ) : (
-                  <ImageIcon className="h-10 w-10 text-muted-foreground/40" />
+          </CardHeader>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-6">
+              <div className="relative group">
+                <div className="w-24 h-24 rounded-xl border-2 border-dashed border-primary/20 flex items-center justify-center bg-muted overflow-hidden">
+                  {logoUrl ? (
+                    <img src={logoUrl} alt="Logo" className="w-full h-full object-contain" />
+                  ) : (
+                    <ImageIcon className="h-8 w-8 text-muted-foreground/40" />
+                  )}
+                </div>
+                {logoUrl && (
+                  <button type="button" onClick={removeLogo} className="absolute -top-2 -right-2 bg-destructive text-white p-1 rounded-full shadow-lg">
+                    <X className="h-4 w-4" />
+                  </button>
                 )}
               </div>
-              {logoUrl && (
-                <button 
-                  type="button"
-                  onClick={removeLogo}
-                  className="absolute -top-2 -right-2 bg-destructive text-white p-1 rounded-full shadow-lg hover:scale-110 transition-transform"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
+              <div className="space-y-2 flex-1">
+                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Upload Logo</Label>
+                <Input 
+                  ref={fileInputRef}
+                  type="file" 
+                  accept="image/*" 
+                  onChange={handleLogoUpload}
+                  className="text-xs"
+                />
+              </div>
             </div>
-            <div className="space-y-3 flex-1">
-              <Label className="text-sm font-bold text-primary uppercase tracking-widest">School Logo (PNG/JPG)</Label>
-              <Input 
-                ref={fileInputRef}
-                type="file" 
-                accept="image/*" 
-                onChange={handleLogoUpload}
-                className="cursor-pointer file:bg-primary file:text-white file:border-none file:rounded file:px-3 file:py-1 file:mr-4 file:font-bold file:hover:bg-primary/90"
-              />
-              <p className="text-xs text-muted-foreground">Transparent PNG recommended for best results on PDF export.</p>
+          </CardContent>
+        </Card>
+
+        <Card className="border-none shadow-xl bg-white/80 backdrop-blur-sm overflow-hidden">
+          <CardHeader className="bg-accent/5">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-accent/10 rounded-lg text-accent-foreground">
+                <LayoutTemplate className="h-6 w-6" />
+              </div>
+              <CardTitle className="text-xl font-bold">Report Template</CardTitle>
             </div>
-          </div>
-        </CardContent>
-      </Card>
+          </CardHeader>
+          <CardContent className="pt-6">
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Choose Style</Label>
+                <Select value={metadata.template} onValueChange={(v: ReportTemplate) => handleMetadataChange("template", v)}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select Template" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="ntba-official">NTBA Official (Default)</SelectItem>
+                    <SelectItem value="classic-academic">Classic Professional</SelectItem>
+                    <SelectItem value="modern-minimalist">Modern Minimalist</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <p className="text-[10px] text-muted-foreground italic">Template affects fonts, colors, and layout structure of the PDF.</p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
 
       {/* Student Info */}
       <Card className="border-none shadow-xl bg-white/80 backdrop-blur-sm">
@@ -155,16 +182,15 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
             <div className="p-2 bg-primary/10 rounded-lg text-primary">
               <GraduationCap className="h-6 w-6" />
             </div>
-            <CardTitle className="text-2xl font-bold tracking-tight">Report Details</CardTitle>
+            <CardTitle className="text-2xl font-bold tracking-tight">Student Details</CardTitle>
           </div>
-          <CardDescription>General information for the terminal report.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2 col-span-2">
               <Label>Student Full Name</Label>
               <Input
-                placeholder="e.g. Jane Doe"
+                placeholder="e.g. Samuel Boateng"
                 value={studentName}
                 onChange={(e) => setStudentName(e.target.value)}
                 required
@@ -208,12 +234,11 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
               </div>
               <CardTitle className="text-2xl font-bold tracking-tight">Academic Scores</CardTitle>
             </div>
-            <div className="hidden sm:flex items-center gap-4 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-              <span className="flex items-center gap-1"><PenTool className="h-3 w-3" /> Class (/20)</span>
-              <span className="flex items-center gap-1"><ClipboardCheck className="h-3 w-3" /> Exam (/100)</span>
+            <div className="hidden sm:flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+              <span>Class (/20)</span>
+              <span>Exam (/100)</span>
             </div>
           </div>
-          <CardDescription>Input raw scores. Weights (50/50) are applied automatically.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="grid gap-4">
@@ -230,7 +255,7 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
                     type="number"
                     value={subject.classRaw || ""}
                     onChange={(e) => handleScoreChange(idx, "classRaw", e.target.value)}
-                    className="text-center"
+                    className="text-center h-8"
                   />
                 </div>
                 <div className="col-span-3 sm:col-span-2">
@@ -238,7 +263,7 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
                     type="number"
                     value={subject.examRaw || ""}
                     onChange={(e) => handleScoreChange(idx, "examRaw", e.target.value)}
-                    className="text-center"
+                    className="text-center h-8"
                   />
                 </div>
               </div>
@@ -247,12 +272,12 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
         </CardContent>
       </Card>
 
-      {/* Assessment Metadata */}
+      {/* Remarks */}
       <Card className="border-none shadow-xl bg-white/80 backdrop-blur-sm">
         <CardHeader>
           <div className="flex items-center gap-3">
             <FileText className="h-6 w-6 text-emerald-500" />
-            <CardTitle className="text-2xl font-bold tracking-tight">Remarks & Dates</CardTitle>
+            <CardTitle className="text-2xl font-bold tracking-tight">Remarks & Attendance</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -266,11 +291,11 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
               <Input type="date" value={metadata.nextTermBegins} onChange={(e) => handleMetadataChange("nextTermBegins", e.target.value)} />
             </div>
             <div className="space-y-2">
-              <Label>Attendance</Label>
+              <Label>Attendance (Present / Total)</Label>
               <div className="flex items-center gap-2">
-                <Input value={metadata.attendance} onChange={(e) => handleMetadataChange("attendance", e.target.value)} placeholder="Days Present" />
+                <Input value={metadata.attendance} onChange={(e) => handleMetadataChange("attendance", e.target.value)} placeholder="60" />
                 <span className="text-muted-foreground">/</span>
-                <Input value={metadata.attendanceOutOf} onChange={(e) => handleMetadataChange("attendanceOutOf", e.target.value)} placeholder="Total Days" />
+                <Input value={metadata.attendanceOutOf} onChange={(e) => handleMetadataChange("attendanceOutOf", e.target.value)} placeholder="65" />
               </div>
             </div>
             <div className="space-y-2">
@@ -302,7 +327,7 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
           type="submit" 
           className="flex-1 h-14 text-lg font-bold shadow-lg bg-primary hover:bg-primary/90"
         >
-          Generate Official Report
+          Generate Preview
         </Button>
         <Button 
           type="button" 
@@ -311,7 +336,7 @@ export default function GradeForm({ onCalculate }: GradeFormProps) {
           className="h-14 px-8"
         >
           <Trash2 className="h-5 w-5 mr-2" />
-          Reset Form
+          Clear All
         </Button>
       </div>
     </form>

@@ -12,6 +12,8 @@ export interface CalculatedSubject {
   finalScore: number;    // 100% scale
 }
 
+export type ReportTemplate = "ntba-official" | "classic-academic" | "modern-minimalist";
+
 export interface ReportMetadata {
   academicYearStart: string;
   academicYearEnd: string;
@@ -28,6 +30,7 @@ export interface ReportMetadata {
   interest: string;
   classTeacherRemarks: string;
   headTeacherRemarks: string;
+  template: ReportTemplate;
 }
 
 export const normalizeClassScore = (raw: number): number => {
