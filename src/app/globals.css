@@ -1,29 +1,30 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 197 24% 95%;
-    --foreground: 200 34% 15%;
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 200 34% 15%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 200 34% 15%;
-    --primary: 200 34% 37%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 197 24% 88%;
-    --secondary-foreground: 200 34% 37%;
-    --muted: 197 24% 90%;
-    --muted-foreground: 200 15% 45%;
-    --accent: 166 54% 52%;
-    --accent-foreground: 166 54% 10%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 32%; /* Royal Blue */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 48 99% 49%; /* Yellow */
+    --accent-foreground: 222 47% 11.2%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 200 20% 85%;
-    --input: 200 20% 85%;
-    --ring: 200 34% 37%;
-    --radius: 0.75rem;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221 83% 32%;
+    --radius: 0.5rem;
   }
 }
 
@@ -50,7 +51,7 @@
     print-color-adjust: exact !important;
   }
 
-  header, footer, .print-hidden, button, .print\:hidden {
+  .print-hidden, button, header, footer, .no-print {
     display: none !important;
   }
 
@@ -60,25 +61,13 @@
     max-width: none !important;
   }
 
-  .max-w-7xl {
-    max-width: none !important;
-  }
-
-  .print\:block {
-    display: block !important;
-  }
-
-  /* Reset shadows and force borders for professional PDF look */
-  * {
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-
   .report-page {
     width: 210mm;
     height: 297mm;
     margin: 0 auto;
     padding: 15mm !important;
+    box-shadow: none !important;
+    border: none !important;
     page-break-after: always;
   }
 }

@@ -25,14 +25,19 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
             <Image 
               src="/logo.png" 
               alt="NTBA Logo" 
-              fill 
+              width={128}
+              height={128}
               className="object-contain"
               priority
+              onError={(e) => {
+                // Fallback if logo.png is missing from public/
+                (e.target as any).src = "https://picsum.photos/seed/school/200/200";
+              }}
             />
           </div>
           
           <div className="flex flex-col text-center flex-1">
-            <h1 className="text-4xl font-black text-[#0022a1] tracking-tight leading-tight uppercase mb-1">
+            <h1 className="text-3xl font-black text-[#0022a1] tracking-tight leading-tight uppercase mb-1">
               New Testament Baptist Academy
             </h1>
             <div className="text-[11px] leading-tight font-bold space-y-0.5 text-gray-800">
@@ -79,9 +84,9 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
 
       {/* Grades Table */}
       <div className="relative mb-6 px-4">
-        {/* Watermark */}
+        {/* Watermark Fallback using opacity */}
         <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none select-none">
-           <Image src="/logo.png" alt="watermark" width={450} height={450} className="grayscale" />
+           <Image src="/logo.png" alt="watermark" width={400} height={400} className="grayscale" />
         </div>
 
         <div className="border-[1.5px] border-[#0022a1] bg-white relative z-10 overflow-hidden rounded-sm">
