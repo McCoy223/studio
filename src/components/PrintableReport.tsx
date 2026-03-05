@@ -18,16 +18,16 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
   return (
     <div className="report-page bg-white text-[#0022a1] font-serif mx-auto shadow-2xl border border-gray-100 print:shadow-none print:border-none relative">
       {/* Header Section */}
-      <div className="text-center relative mb-6 px-4">
+      <div className="text-center relative mb-6 px-4 pt-4">
         <div className="flex justify-between items-center gap-4 mb-4">
-          {/* Official Logo */}
+          {/* Official Logo - Expected at public/logo.png */}
           <div className="relative w-32 h-32 flex-shrink-0">
             <Image 
               src="/logo.png" 
               alt="NTBA Logo" 
               fill 
               className="object-contain"
-              fallback="https://picsum.photos/seed/school/200/200"
+              priority
             />
           </div>
           
@@ -45,7 +45,6 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
             </div>
           </div>
 
-          {/* Spacer for symmetry if needed, or another ID box */}
           <div className="w-32 h-32 invisible flex-shrink-0" />
         </div>
         <div className="h-1.5 bg-[#f9d801] w-full" />
@@ -60,7 +59,7 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
       {/* Student Profile Grid */}
       <div className="grid grid-cols-2 gap-x-10 gap-y-3 text-[13px] mb-6 px-6">
         {[
-          { label: "NAME OF PUPIL:", value: studentName, isUpper: true, isBold: true, color: "text-[#0022a1]" },
+          { label: "NAME OF PUPIL:", value: studentName, isUpper: true, isBold: true },
           { label: "CLASS:", value: metadata.class },
           { label: "ACADEMIC YEAR:", value: `${metadata.academicYearStart} / ${metadata.academicYearEnd}` },
           { label: "TERM:", value: metadata.term },
@@ -71,7 +70,7 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
         ].map((item, i) => (
           <div key={i} className="flex border-b-[1.5px] border-gray-300 border-dotted pb-0.5 items-end">
             <span className="font-bold text-[10px] text-gray-600 min-w-[110px] uppercase">{item.label}</span>
-            <span className={`flex-1 text-center font-bold ${item.isUpper ? 'uppercase' : ''} ${item.isBold ? 'text-base font-black' : ''}`}>
+            <span className={`flex-1 text-center font-bold ${item.isUpper ? 'uppercase' : ''} ${item.isBold ? 'text-base font-black text-blue-900' : ''}`}>
               {item.value}
             </span>
           </div>
@@ -81,8 +80,8 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
       {/* Grades Table */}
       <div className="relative mb-6 px-4">
         {/* Watermark */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none select-none">
-           <Image src="/logo.png" alt="watermark" width={400} height={400} className="grayscale" />
+        <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none select-none">
+           <Image src="/logo.png" alt="watermark" width={450} height={450} className="grayscale" />
         </div>
 
         <div className="border-[1.5px] border-[#0022a1] bg-white relative z-10 overflow-hidden rounded-sm">
@@ -116,7 +115,7 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
               <tr className="bg-[#0022a1] text-[#f9d801] font-black border-t-[1.5px] border-[#0022a1]">
                 <td colSpan={3} className="border-r border-[#f9d801]/30 p-2 text-right tracking-widest pr-6 uppercase">Grand Total:</td>
                 <td className="border-r border-[#f9d801]/30 p-2 text-lg">{grandTotal.toFixed(0)}</td>
-                <td colSpan={2} className="p-2 text-[10px] text-right pr-4 italic">Average: {average.toFixed(1)}%</td>
+                <td colSpan={2} className="p-2 text-[10px] text-right pr-4 italic uppercase">Average: {average.toFixed(1)}%</td>
               </tr>
             </tbody>
           </table>
@@ -124,7 +123,7 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
       </div>
 
       {/* Behavior & Remarks */}
-      <div className="space-y-4 text-[13px] px-6 mb-12">
+      <div className="space-y-4 text-[13px] px-6 mb-8">
         <div className="grid grid-cols-2 gap-8">
           <div className="flex border-b border-gray-300 border-dotted pb-0.5 items-end">
             <span className="font-bold text-[10px] min-w-[90px] uppercase">ATTENDANCE:</span>
@@ -162,7 +161,7 @@ export default function PrintableReport({ studentName, results, metadata }: Prin
       </div>
 
       {/* Validation Section */}
-      <div className="mt-auto pt-8 pb-8 flex justify-between px-10 text-[11px] font-bold text-[#0022a1]">
+      <div className="mt-auto pt-4 pb-12 flex justify-between px-10 text-[11px] font-bold text-[#0022a1]">
         <div className="text-center w-[200px]">
           <div className="w-full h-10 border-b border-gray-400 mb-1.5" />
           <div className="border-t-[1.5px] border-[#0022a1] pt-1 uppercase tracking-tighter">Class Teacher</div>
