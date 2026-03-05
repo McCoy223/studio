@@ -1,3 +1,4 @@
+
 export interface SubjectGrade {
   name: string;
   classRaw: number; // base 20
