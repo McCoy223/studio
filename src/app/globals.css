@@ -30,27 +30,6 @@
     --chart-4: 200 15% 45%;
     --chart-5: 0 84.2% 60.2%;
   }
-  .dark {
-    --background: 200 34% 10%;
-    --foreground: 0 0% 98%;
-    --card: 200 34% 12%;
-    --card-foreground: 0 0% 98%;
-    --popover: 200 34% 12%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 200 34% 37%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 200 34% 20%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 200 34% 20%;
-    --muted-foreground: 200 15% 65%;
-    --accent: 166 54% 52%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 200 34% 20%;
-    --input: 200 34% 20%;
-    --ring: 200 34% 37%;
-  }
 }
 
 @layer base {
@@ -60,7 +39,35 @@
   body {
     @apply bg-background text-foreground font-body;
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-headline;
+}
+
+@media print {
+  body {
+    background-color: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
+  .print-hidden, header, footer, button, .print\:hidden {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .max-w-7xl {
+    max-width: none !important;
+  }
+  .print\:block {
+    display: block !important;
+  }
+  /* Remove shadows for print */
+  * {
+    box-shadow: none !important;
+    border-color: #1a365d !important;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 0;
 }
