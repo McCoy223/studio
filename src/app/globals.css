@@ -39,7 +39,7 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 15mm; /* Professional print margins */
+    margin: 15mm; /* Professional print margins for PDF export */
   }
 
   body {
@@ -72,7 +72,7 @@
     background: white !important;
   }
 
-  /* Force background images to show in PDF */
+  /* Force background colors and images in PDF */
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
